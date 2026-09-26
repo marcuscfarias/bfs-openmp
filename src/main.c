@@ -56,11 +56,11 @@ int main(void) {
         return EXIT_FAILURE;
     }
 
-    printf("BFS a partir do vertice %d:", SOURCE);
+    printf("\nBFS a partir do vertice %d:", SOURCE);
     for (int i = 0; i < count; i++) {
         printf(" %d", order[i]);
     }
-    printf("\n");
+    printf("\n\n");
 
     graph_destroy(graph);
     return EXIT_SUCCESS;
