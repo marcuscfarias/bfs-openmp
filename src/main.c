@@ -10,17 +10,6 @@
 #define SOURCE 0
 #define DEFAULT_GRID_SIDE 10
 
-/*
- * Tempo de relógio (wall-clock) em segundos. clock() não serve aqui:
- * ele soma o tempo de CPU de todas as threads, o que distorceria a
- * medição da versão com OpenMP.
- */
-// static double now_seconds(void) {
-//     struct timespec ts;
-//     timespec_get(&ts, TIME_UTC);
-//     return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
-// }
-
 int main(int argc, char *argv[]) {
     int side = DEFAULT_GRID_SIDE;
     if (argc > 2 || (argc == 2 && !args_parse_grid_side(argv[1], &side))) {
@@ -43,7 +32,6 @@ int main(int argc, char *argv[]) {
         return EXIT_FAILURE;
     }
 
-    // double start = now_seconds();
     int count = bfs(graph, SOURCE, order);
     
     if (count < 0) {
@@ -52,15 +40,6 @@ int main(int argc, char *argv[]) {
         graph_destroy(graph);
         return EXIT_FAILURE;
     }
-
-    // double elapsed = now_seconds() - start;
-
-    // printf("\nBFS a partir do vertice %d:", SOURCE);
-    // for (int i = 0; i < count; i++) {
-    //     printf(" %d", order[i]);
-    // }
-    // printf("\n\n");
-    // printf("\nTempo da BFS: %.6f s\n\n", elapsed);
 
     free(order);
     graph_destroy(graph);
