@@ -53,3 +53,6 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Material da disciplina (slides, enunciado, cheat sheet)
+material/
