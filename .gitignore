@@ -56,3 +56,6 @@ dkms.conf
 
 # Material da disciplina (slides, enunciado, cheat sheet)
 material/
+
+# Resultados das execuções e do VTune (gerados no cluster, podem ter centenas de MB)
+resultados/
