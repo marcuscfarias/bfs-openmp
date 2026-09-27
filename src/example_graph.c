@@ -2,37 +2,32 @@
 
 #include <stdio.h>
 
-#define NUM_VERTICES 6
+Graph *example_graph_build_grid(int side) {
+    if (side < 1 || side > EXAMPLE_GRID_MAX_SIDE) {
+        return NULL;
+    }
 
-/*
- * Grafo de exemplo (não direcionado, simples, não ponderado e conexo):
- *
- *     0 ─── 1
- *     │     │ \
- *     2 ─── 3 ─── 4
- *           │
- *           5
- */
-static const int EDGES[][2] = {
-    {0, 1}, {0, 2},
-    {1, 3}, {1, 4},
-    {2, 3},
-    {3, 4}, {3, 5},
-};
-
-Graph *example_graph_build(void) {
-    Graph *graph = graph_create(NUM_VERTICES);
+    Graph *graph = graph_create(side * side);
     if (graph == NULL) {
         return NULL;
     }
 
-    size_t num_edges = sizeof EDGES / sizeof EDGES[0];
-    for (size_t i = 0; i < num_edges; i++) {
-        if (!graph_add_edge(graph, EDGES[i][0], EDGES[i][1])) {
-            fprintf(stderr, "Erro: aresta invalida (%d, %d)\n",
-                    EDGES[i][0], EDGES[i][1]);
-            graph_destroy(graph);
-            return NULL;
+    for (int r = 0; r < side; r++) {
+        for (int c = 0; c < side; c++) {
+            int v = r * side + c;
+            /* A última coluna não tem vizinho à direita, e a última linha não tem vizinho abaixo. */
+            bool ok = true;
+            if (c + 1 < side) {
+                ok = ok && graph_add_edge(graph, v, v + 1);
+            }
+            if (r + 1 < side) {
+                ok = ok && graph_add_edge(graph, v, v + side);
+            }
+            if (!ok) {
+                fprintf(stderr, "Erro: falha ao ligar o vertice %d na grade\n", v);
+                graph_destroy(graph);
+                return NULL;
+            }
         }
     }
     return graph;
